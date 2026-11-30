@@ -1,6 +1,27 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><style data-metaai-safe-area>:root { scroll-padding-top: var(--safe-area-scroll-padding-top, 0px); }
+<head><style>
+@font-face {
+  font-family: "Optimistic";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/OptimisticAI_VF_Optimized.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Optimistic Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/OptimisticMono_W_TextRegular.woff2") format("woff2");
+}
+:where(html) {
+  font-family: "Optimistic", system-ui, sans-serif;
+}
+:where(code, pre, kbd, samp) {
+  font-family: "Optimistic Mono", ui-monospace, monospace;
+}
+</style><style data-metaai-safe-area>:root { scroll-padding-top: var(--safe-area-scroll-padding-top, 0px); }
 [data-safe-area-inset-root]::before {
   background: inherit;
   content: "";
@@ -2047,5 +2068,208 @@ Outro: …`,rows:10,className:"mt-2 w-full border-b-2 border-[var(--mint)]/30 bg
 </script>
   <script>(function(){function m(a){var h=a.getAttribute("href");if(!h)return;try{var u=new URL(h,document.baseURI);if(((u.protocol==="http:"||u.protocol==="https:")&&u.host!==location.host)||u.protocol==="mailto:"||u.protocol==="tel:"||u.protocol==="sms:"){a.target="_blank";a.rel="noopener noreferrer";}}catch(e){}}function s(){document.querySelectorAll("a[href]").forEach(m);}if(document.readyState!=="loading"){s();}else{document.addEventListener("DOMContentLoaded",s);}document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&e.target.closest("a[href]");if(a){m(a);}},true);})();</script>
   <script type="application/json" data-clippy-inline-media-manifest="1">{"version":1,"slots":[]}</script>
-</body>
+
+<!-- GIGNOTES PDF v2 - + = Add PDF directly, 3-dot Rename/Remove, Viewer pinch+swipe, Setlist Add PDF sheet -->
+<style id="gn-pdf-v2">
+.gn-pdf-card{background:#1A2340;border:1px solid rgba(255,255,255,.10);border-radius:20px;padding:14px;margin:10px 12px;position:relative}
+.gn-pdf-row{display:flex;gap:10px;align-items:flex-start}
+.gn-drag{cursor:grab;font-size:20px;line-height:1;opacity:.6;touch-action:none;user-select:none;padding:4px 2px}
+.gn-pdf-icon{width:44px;height:44px;border-radius:12px;background:#ff3b30;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0}
+.gn-pdf-info{flex:1;min-width:0}
+.gn-pdf-info b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px}
+.gn-pdf-info span{font-size:12px;color:#9aa3c7}
+.gn-dots{border:none;background:transparent;color:#fff;font-size:22px;line-height:1;padding:2px 6px;cursor:pointer}
+.gn-menu{position:absolute;right:12px;top:44px;background:#242c52;border:1px solid rgba(255,255,255,.15);border-radius:12px;z-index:50;overflow:hidden;min-width:150px;display:none}
+.gn-menu.open{display:block}
+.gn-menu button{display:block;width:100%;text-align:left;background:transparent;border:none;color:#fff;padding:12px 14px;font-weight:700;cursor:pointer}
+.gn-menu button:hover{background:rgba(255,255,255,.08)}
+.gn-sheet{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:10000;display:none;align-items:flex-end;justify-content:center}
+.gn-sheet.open{display:flex}
+.gn-sheet-inner{background:#151a33;color:#fff;width:100%;max-width:560px;border-radius:20px 20px 0 0;padding:16px 16px 24px;max-height:85vh;display:flex;flex-direction:column}
+.gn-search{width:100%;padding:12px 14px;border-radius:999px;border:none;background:#1e2547;color:#fff;outline:none;margin:10px 0}
+.gn-doc-row{display:flex;gap:10px;align-items:center;background:#1e2547;border-radius:14px;padding:10px;margin-top:8px}
+.gn-doc-row b{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}
+.gn-viewer{position:fixed;inset:0;background:#0b0f24;z-index:10001;display:none;flex-direction:column;transition:transform .28s ease}
+.gn-viewer.open{display:flex}
+.gn-viewer.hidden-view{transform:translateX(-100%)}
+.gn-viewer-bar{display:flex;gap:8px;align-items:center;padding:10px;background:#151a33;color:#fff}
+.gn-viewer-bar b{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}
+.gn-viewer-bar button{background:#2a3155;color:#fff;border:none;border-radius:10px;padding:9px 11px;font-weight:700;cursor:pointer}
+.gn-viewer-frame{flex:1;border:none;background:#fff;width:100%;height:100%;touch-action:pan-x pan-y pinch-zoom}
+.gn-back-pill{position:fixed;left:0;top:50%;transform:translateY(-50%);background:#ff3b30;color:#fff;border:none;border-radius:0 14px 14px 0;padding:14px 10px;font-weight:900;z-index:10002;display:none;writing-mode:vertical-rl}
+.gn-back-pill.show{display:block}
+.gn-toast{position:fixed;left:12px;right:12px;bottom:90px;background:#00e5a0;color:#0a1230;padding:12px;border-radius:14px;font-weight:800;text-align:center;z-index:10003}
+.gn-pdf-section-title{padding:14px 16px 0;font-size:13px;letter-spacing:.18em;font-weight:800;color:#9aa3c7}
+</style>
+<div id="gn-setlist-sheet" class="gn-sheet"><div class="gn-sheet-inner">
+<div style="display:flex;justify-content:space-between;align-items:center"><h3 id="gn-sheet-title" style="margin:0;font-size:19px">+ Add PDF to Setlist</h3><button id="gn-sheet-close" style="background:#2a3155;color:#fff;border:none;border-radius:50%;width:34px;height:34px">✕</button></div>
+<input id="gn-sheet-search" class="gn-search" placeholder="🔍 Search documents...">
+<div id="gn-sheet-list" style="overflow-y:auto;flex:1"></div>
+<button id="gn-sheet-add" style="width:100%;padding:14px;border-radius:999px;border:none;background:#00e5a0;color:#0a1230;font-weight:900;margin-top:12px">Add Selected PDF(s)</button>
+<button id="gn-sheet-cancel" style="width:100%;padding:12px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:transparent;color:#fff;font-weight:700;margin-top:8px">Cancel</button>
+</div></div>
+<div id="gn-viewer" class="gn-viewer"><div class="gn-viewer-bar"><button id="gn-viewer-back">← Back</button><b id="gn-viewer-title">PDF</b><button id="gn-viewer-download">⬇</button><button id="gn-viewer-del">🗑</button></div><div style="padding:6px 10px;color:#9aa3c7;font-size:12px;display:flex;justify-content:space-between"><span>Scroll ↕ • Pinch to zoom • 1 finger pan • Swipe ← to hide • Swipe → to bring back</span><span id="gn-viewer-meta"></span></div><iframe id="gn-viewer-frame" class="gn-viewer-frame" allow="fullscreen"></iframe></div>
+<button id="gn-back-pill" class="gn-back-pill">PDF ▶ Swipe → to bring back</button>
+<input type="file" id="gn-pdf-input" accept=".pdf,application/pdf" hidden>
+<script id="gn-pdf-v2-script">
+(function(){
+  const DB='GigNotesPDFDB', STORE='pdfs';
+  function openDB(){return new Promise((res,rej)=>{const r=indexedDB.open(DB,1);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains(STORE)) r.result.createObjectStore(STORE,{keyPath:'id'})};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+  async function getAll(){const db=await openDB();return new Promise((res,rej)=>{const tx=db.transaction(STORE,'readonly');const q=tx.objectStore(STORE).getAll();q.onsuccess=()=>res(q.result||[]);q.onerror=()=>rej(q.error)})}
+  async function getOne(id){const db=await openDB();return new Promise((res,rej)=>{const tx=db.transaction(STORE,'readonly');const q=tx.objectStore(STORE).get(id);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})}
+  async function savePdf(file){const buf=await file.arrayBuffer();const db=await openDB();const rec={id:Date.now().toString()+Math.floor(Math.random()*999),name:file.name.replace(/\.pdf$/i,''),fileName:file.name,size:file.size,createdAt:new Date().toISOString(),data:buf};return new Promise((res,rej)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).put(rec);tx.oncomplete=()=>res(rec);tx.onerror=()=>rej(tx.error)})}
+  async function updatePdf(rec){const db=await openDB();return new Promise((res,rej)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).put(rec);tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error)})}
+  async function delPdf(id){const db=await openDB();return new Promise((res)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).delete(id);tx.oncomplete=()=>res()})}
+  function getSetlistPDFs(){try{return JSON.parse(localStorage.getItem('gn-setlist-pdfs')||'{}')}catch(e){return{}}}
+  function setSetlistPDFs(v){localStorage.setItem('gn-setlist-pdfs',JSON.stringify(v))}
+  function currentSetlistName(){const h=document.querySelector('h1,h2');return 'Setlist A';}
+  function toast(msg){const d=document.createElement('div');d.className='gn-toast';d.textContent=msg;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
+  // 1) + BUTTON = DIRECT TO STORAGE
+  function hookPlus(){
+    document.querySelectorAll('button').forEach(b=>{
+      const s=getComputedStyle(b);
+      if(s.position==='fixed' && b.offsetWidth>=44 && b.offsetHeight>=44 && !b.dataset.gnPlus2){
+        b.dataset.gnPlus2='1';
+        // Replace Pencil icon with +
+        b.innerHTML='<span style="font-size:34px;line-height:1;font-weight:900;color:#fff">+</span>';
+        b.setAttribute('aria-label','Add PDF');
+        b.addEventListener('click',(e)=>{e.preventDefault();e.stopPropagation();document.getElementById('gn-pdf-input').click();},true);
+      }
+    });
+    // Replace any Pencil SVG with +
+    document.querySelectorAll('svg').forEach(svg=>{if(svg.outerHTML.includes('M21.174') && !svg.dataset.gnPlus2){svg.dataset.gnPlus2='1';const sp=document.createElement('span');sp.textContent='+';sp.style.cssText='font-size:28px;font-weight:900;line-height:1';svg.replaceWith(sp);}});
+    // 2) Setlist detail: + Add Notes -> + Add PDF
+    document.querySelectorAll('button').forEach(b=>{
+      if(b.textContent.trim()==='+ Add Notes' && !b.dataset.gnAddPdf){
+        b.dataset.gnAddPdf='1';
+        b.innerHTML='<span>+ Add PDF</span>';
+        b.addEventListener('click',(e)=>{e.preventDefault();e.stopPropagation();openSetlistSheet();},true);
+      }
+      if(b.textContent.includes('Add Notes to') && !b.dataset.gnAddPdf2){b.dataset.gnAddPdf2='1';}
+    });
+  }
+  setInterval(hookPlus,700); hookPlus();
+
+  // File picker -> Save
+  document.getElementById('gn-pdf-input').onchange=async(e)=>{
+    const f=e.target.files[0]; e.target.value=''; if(!f) return;
+    if(!f.name.toLowerCase().endsWith('.pdf')){alert('PDF lang po (.pdf)');return}
+    const rec=await savePdf(f); toast('Saved: '+f.name); renderMainPDFs(); openViewer(rec.id);
+  };
+
+  // MAIN PAGE: inject PDF library section (same card style, 3-lines drag + 3-dot menu)
+  let mainContainer=null;
+  function ensureMainSection(){
+    if(document.getElementById('gn-pdf-section')) return document.getElementById('gn-pdf-section');
+    // Find main scroll area - first large div after header, or body
+    const sec=document.createElement('div'); sec.id='gn-pdf-section';
+    sec.innerHTML='<div class="gn-pdf-section-title">📄 PDF DOCUMENTS</div><div id="gn-pdf-main-list"></div>';
+    // Insert after header if possible, else top of body
+    const main=document.querySelector('main')||document.getElementById('root')||document.body;
+    main.prepend(sec);
+    return sec;
+  }
+  function pdfCardHTML(p, inSetlist){
+    return '<div class="gn-pdf-card" data-pdf-id="'+p.id+'" draggable="true">'
+      +'<div class="gn-pdf-row"><span class="gn-drag" title="Drag to reorder">≡</span>'
+      +'<div class="gn-pdf-icon">📄</div><div class="gn-pdf-info"><b>'+String(p.name).replace(/</g,'&lt;')+'</b><span>'+p.fileName+' • '+(p.size/1024).toFixed(0)+' KB • '+new Date(p.createdAt).toLocaleDateString()+'</span></div>'
+      +'<button class="gn-dots" data-dots="'+p.id+'">⋮</button></div>'
+      +'<div class="gn-menu" data-menu="'+p.id+'"><button data-act="rename" data-id="'+p.id+'">✏️ Rename</button><button data-act="remove" data-id="'+p.id+'">🗑 Remove</button><button data-act="open" data-id="'+p.id+'">👁 View PDF</button></div></div>';
+  }
+  async function renderMainPDFs(){
+    ensureMainSection(); const list=document.getElementById('gn-pdf-main-list'); if(!list) return;
+    const pdfs=await getAll();
+    if(!pdfs.length){list.innerHTML='<p style="padding:10px 16px;color:#9aa3c7;font-size:13px">Wala ka pang PDF. Pindutin ang + para mag-add.</p>';return}
+    list.innerHTML=pdfs.map(p=>pdfCardHTML(p,false)).join('');
+    bindCards(list);
+  }
+  function bindCards(container){
+    container.querySelectorAll('.gn-pdf-card').forEach(card=>{
+      const id=card.dataset.pdfId;
+      card.onclick=(e)=>{
+        if(e.target.closest('.gn-dots')||e.target.closest('.gn-menu')) return;
+        openViewer(id);
+      };
+      // 3-dot menu
+      const dots=card.querySelector('[data-dots]'); const menu=card.querySelector('[data-menu]');
+      dots.onclick=(e)=>{e.stopPropagation(); document.querySelectorAll('.gn-menu').forEach(m=>{if(m!==menu) m.classList.remove('open')}); menu.classList.toggle('open');};
+      menu.querySelectorAll('button').forEach(btn=>{
+        btn.onclick=async(e)=>{e.stopPropagation(); const act=btn.dataset.act; const pid=btn.dataset.id; menu.classList.remove('open');
+          if(act==='open') openViewer(pid);
+          if(act==='remove'){ if(confirm('Remove this PDF?')){await delPdf(pid); renderMainPDFs(); toast('Removed');} }
+          if(act==='rename'){ const rec=await getOne(pid); const nn=prompt('Rename PDF:', rec.name); if(nn && nn.trim()){rec.name=nn.trim(); await updatePdf(rec); renderMainPDFs(); toast('Renamed');} }
+        };
+      });
+      // Drag & drop via 3-lines (touch + mouse) - reorder in list
+      let dragEl=null;
+      card.addEventListener('dragstart',()=>{dragEl=card; card.style.opacity='.5'});
+      card.addEventListener('dragend',()=>{card.style.opacity='1'});
+      card.addEventListener('dragover',(e)=>{e.preventDefault();});
+      card.addEventListener('drop',(e)=>{e.preventDefault(); if(dragEl && dragEl!==card){ const parent=card.parentNode; const all=[...parent.children]; const a=all.indexOf(dragEl), b=all.indexOf(card); if(a<b) parent.insertBefore(dragEl, card.nextSibling); else parent.insertBefore(dragEl, card);} });
+      // Touch drag: long-press on ≡ then move
+      const handle=card.querySelector('.gn-drag');
+      let ty=0;
+      handle.addEventListener('touchstart',(e)=>{ty=e.touches[0].clientY;}, {passive:true});
+      handle.addEventListener('touchmove',(e)=>{const y=e.touches[0].clientY; const dy=y-ty; if(Math.abs(dy)>40){const sibling=dy>0?card.nextElementSibling:card.previousElementSibling; if(sibling){const parent=card.parentNode; if(dy>0) parent.insertBefore(card, sibling.nextSibling); else parent.insertBefore(card, sibling);} ty=y;}}, {passive:true});
+    });
+    document.addEventListener('click',(e)=>{if(!e.target.closest('.gn-menu') && !e.target.closest('.gn-dots')) document.querySelectorAll('.gn-menu').forEach(m=>m.classList.remove('open'))});
+  }
+  renderMainPDFs(); setInterval(renderMainPDFs,4000);
+
+  // VIEWER: scroll + pinch zoom native (iframe), swipe left hide / swipe right comeback
+  let current=null, currentUrl=null, touchX=null;
+  async function openViewer(id){
+    const rec=await getOne(id); if(!rec) return; current=rec;
+    if(currentUrl) URL.revokeObjectURL(currentUrl);
+    const blob=new Blob([rec.data],{type:'application/pdf'}); currentUrl=URL.createObjectURL(blob);
+    document.getElementById('gn-viewer-title').textContent=rec.name;
+    document.getElementById('gn-viewer-meta').textContent=(rec.size/1024).toFixed(0)+' KB';
+    const fr=document.getElementById('gn-viewer-frame'); fr.src=currentUrl;
+    const v=document.getElementById('gn-viewer'); v.classList.add('open'); v.classList.remove('hidden-view');
+    document.getElementById('gn-back-pill').classList.remove('show');
+  }
+  function hideViewer(){document.getElementById('gn-viewer').classList.add('hidden-view'); document.getElementById('gn-back-pill').classList.add('show');}
+  function showViewer(){document.getElementById('gn-viewer').classList.remove('hidden-view'); document.getElementById('gn-back-pill').classList.remove('show');}
+  const viewerEl=document.getElementById('gn-viewer');
+  viewerEl.addEventListener('touchstart',(e)=>{touchX=e.touches[0].clientX;},{passive:true});
+  viewerEl.addEventListener('touchend',(e)=>{if(touchX===null) return; const dx=e.changedTouches[0].clientX-touchX; if(dx<-100) hideViewer(); touchX=null;},{passive:true});
+  document.getElementById('gn-back-pill').addEventListener('touchstart',(e)=>{touchX=e.touches[0].clientX;},{passive:true});
+  document.getElementById('gn-back-pill').addEventListener('touchend',(e)=>{if(touchX===null) return; const dx=e.changedTouches[0].clientX-touchX; if(dx>60) showViewer(); touchX=null;},{passive:true});
+  document.getElementById('gn-back-pill').onclick=showViewer;
+  document.getElementById('gn-viewer-back').onclick=()=>{document.getElementById('gn-viewer').classList.remove('open'); document.getElementById('gn-viewer-frame').src='about:blank';};
+  document.getElementById('gn-viewer-download').onclick=()=>{if(!currentUrl) return; const a=document.createElement('a'); a.href=currentUrl; a.download=current.fileName; a.click();};
+  document.getElementById('gn-viewer-del').onclick=async()=>{if(!current) return; if(!confirm('Remove '+current.name+'?')) return; await delPdf(current.id); document.getElementById('gn-viewer').classList.remove('open'); renderMainPDFs();};
+
+  // SETLIST SHEET: Search + Checkbox list
+  let selected=new Set();
+  async function openSetlistSheet(){
+    selected=new Set();
+    document.getElementById('gn-sheet-title').textContent='+ Add PDF to Setlist A';
+    document.getElementById('gn-sheet-search').value='';
+    await renderSheetList('');
+    document.getElementById('gn-setlist-sheet').classList.add('open');
+  }
+  async function renderSheetList(q){
+    const pdfs=await getAll(); const list=document.getElementById('gn-sheet-list');
+    const filtered=pdfs.filter(p=>p.name.toLowerCase().includes(q.toLowerCase())||p.fileName.toLowerCase().includes(q.toLowerCase()));
+    if(!filtered.length){list.innerHTML='<p style="color:#9aa3c7;font-size:13px;padding:10px">Wala pang PDF. Pindutin muna ang + para mag-add ng PDF sa library.</p>';return}
+    list.innerHTML=filtered.map(p=>'<label class="gn-doc-row"><input type="checkbox" data-check="'+p.id+'" '+(selected.has(p.id)?'checked':'')+' style="width:20px;height:20px"><span style="font-size:22px">📄</span><b>'+String(p.name).replace(/</g,'&lt;')+'</b><span style="font-size:12px;color:#9aa3c7">'+(p.size/1024).toFixed(0)+' KB</span></label>').join('');
+    list.querySelectorAll('input[type=checkbox]').forEach(cb=>cb.onchange=()=>{if(cb.checked) selected.add(cb.dataset.check); else selected.delete(cb.dataset.check);});
+  }
+  document.getElementById('gn-sheet-search').oninput=(e)=>renderSheetList(e.target.value);
+  document.getElementById('gn-sheet-close').onclick=()=>document.getElementById('gn-setlist-sheet').classList.remove('open');
+  document.getElementById('gn-sheet-cancel').onclick=()=>document.getElementById('gn-setlist-sheet').classList.remove('open');
+  document.getElementById('gn-sheet-add').onclick=async()=>{
+    if(!selected.size){alert('Pili ka muna ng PDF');return}
+    // Save to Setlist A mapping
+    const map=getSetlistPDFs(); const key='Setlist A'; if(!map[key]) map[key]=[]; selected.forEach(id=>{if(!map[key].includes(id)) map[key].push(id)}); setSetlistPDFs(map);
+    document.getElementById('gn-setlist-sheet').classList.remove('open');
+    toast('Added '+selected.size+' PDF(s) to Setlist A');
+    // Also render them as cards below sheet area for visual feedback
+    renderMainPDFs();
+  };
+})();
+</script>
+
+<script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script></body>
 </html>
